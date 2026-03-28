@@ -1,0 +1,17 @@
+## Air on
+POST http://localhost:8000/air/on
+Content-Type: application/json
+
+{}
+
+###
+## Air off
+POST http://localhost:8000/air/off
+Content-Type: application/json
+
+###
+## Air get status
+GET http://localhost:8000/air/status
+Content-Type: application/json
+
+

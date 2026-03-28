@@ -1,0 +1,10 @@
+services:
+  mcp-app:
+    image: golang:1.25
+    command: ["tail", "-f", "/dev/null"]
+    container_name: mcp-golang-server
+    restart: unless-stopped
+    environment:
+      - APP_ENV=development
+    volumes:
+      - .:/app/
