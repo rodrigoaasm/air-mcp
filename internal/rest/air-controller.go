@@ -2,16 +2,15 @@ package rest
 
 import (
 	"encoding/json"
-	"errors"
 	"mcp-server-go/internal/air"
 	"net/http"
 )
 
 type AirController struct {
-	airManagerService *air.AirManagerService
+	airManagerService air.AirManager
 }
 
-func NewAirController(airManagerService *air.AirManagerService) AirController {
+func NewAirController(airManagerService air.AirManager) AirController {
 	return AirController{
 		airManagerService: airManagerService,
 	}
@@ -31,16 +30,10 @@ func (c AirController) GetStatus(w http.ResponseWriter, r *http.Request) {
 
 func parseParans(req *AirRequest) (mode air.AirMode, speed air.AirSpeed, err error) {
 	if req.Mode != nil {
-		if *req.Mode > 3 {
-			err = errors.New("air mode invalid (must be 1-3)")
-		}
 		mode = air.AirMode(mode)
 	}
 
 	if req.Speed != nil {
-		if *req.Speed > 3 {
-			err = errors.New("air speed invalid (must be 1-3).")
-		}
 		speed = air.AirSpeed(speed)
 	}
 

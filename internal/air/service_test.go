@@ -14,7 +14,7 @@ func (m *MockRED) Send(a int) {
 	m.Senders = append(m.Senders, a)
 }
 
-func initService(t *testing.T) (*AirManagerService, *MockRED) {
+func initService(t *testing.T) (AirManager, *MockRED) {
 	mockRED := &MockRED{}
 	return NewAirManagerService(NewStatus(), mockRED), mockRED
 }
@@ -26,13 +26,13 @@ func TestAirManager_test1(t *testing.T) {
 		mockRED.Senders = []int{}
 
 		airManager.Change(AirModeDehumidify, AirSpeedHigh)
-		assert.Equal(t, AirModeVentilate, airManager.status.Mode)
+		assert.Equal(t, AirModeVentilate, airManager.GetStatus().Mode)
 		assert.Len(t, mockRED.Senders, 0)
 	})
 
 	t.Run("Should on the air with config default", func(t *testing.T) {
 		airManager.On(0, 0)
-		assert.Equal(t, true, airManager.status.PowerOn)
+		assert.Equal(t, true, airManager.GetStatus().PowerOn)
 		assert.Equal(t, 100, mockRED.Senders[0])
 	})
 
@@ -40,7 +40,7 @@ func TestAirManager_test1(t *testing.T) {
 		mockRED.Senders = []int{}
 
 		airManager.On(0, 0)
-		assert.Equal(t, true, airManager.status.PowerOn)
+		assert.Equal(t, true, airManager.GetStatus().PowerOn)
 		assert.Len(t, mockRED.Senders, 0)
 	})
 
@@ -48,7 +48,7 @@ func TestAirManager_test1(t *testing.T) {
 		mockRED.Senders = []int{}
 
 		airManager.Change(AirModeVentilate, AirSpeedLow)
-		assert.Equal(t, AirModeVentilate, airManager.status.Mode)
+		assert.Equal(t, AirModeVentilate, airManager.GetStatus().Mode)
 		assert.Len(t, mockRED.Senders, 0)
 	})
 
@@ -56,8 +56,8 @@ func TestAirManager_test1(t *testing.T) {
 		mockRED.Senders = []int{}
 
 		airManager.Change(AirModeDehumidify, AirSpeedHigh)
-		assert.Equal(t, AirModeDehumidify, airManager.status.Mode)
-		assert.Equal(t, AirSpeedHigh, airManager.status.Speed)
+		assert.Equal(t, AirModeDehumidify, airManager.GetStatus().Mode)
+		assert.Equal(t, AirSpeedHigh, airManager.GetStatus().Speed)
 		assert.Len(t, mockRED.Senders, 4)
 	})
 

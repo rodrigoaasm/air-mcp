@@ -11,11 +11,11 @@ import (
 )
 
 type AirMCPHandler struct {
-	airManagerService *air.AirManagerService
+	airManagerService air.AirManager
 	server            *server.MCPServer
 }
 
-func NewAirMCPHandler(service *air.AirManagerService) *AirMCPHandler {
+func NewAirMCPHandler(service air.AirManager) *AirMCPHandler {
 	handler := &AirMCPHandler{
 		airManagerService: service,
 	}

@@ -1,11 +1,13 @@
 package air
 
+import "errors"
+
 type AirManagerService struct {
 	status AirStatus
 	red    RedEmitter
 }
 
-func NewAirManagerService(status *AirStatus, red RedEmitter) *AirManagerService {
+func NewAirManagerService(status *AirStatus, red RedEmitter) AirManager {
 	return &AirManagerService{
 		status: *NewStatus(),
 		red:    red,
@@ -38,24 +40,36 @@ func (s AirManagerService) GetStatus() AirStatus {
 	return s.status
 }
 
-func (s *AirManagerService) On(mode AirMode, speed AirSpeed) {
+func (s *AirManagerService) On(mode AirMode, speed AirSpeed) error {
 	if !s.status.PowerOn {
 		s.status.PowerOn = true
 		s.red.Send(100)
-		s.Change(mode, speed)
+		if err := s.Change(mode, speed); err != nil {
+			return err
+		}
 	}
+
+	return nil
 }
 
-func (s *AirManagerService) Change(mode AirMode, speed AirSpeed) {
+func (s *AirManagerService) Change(mode AirMode, speed AirSpeed) error {
 	if s.status.PowerOn {
+		if mode > 3 {
+			return errors.New("air mode invalid (must be 1-3)")
+		}
 		if mode > 0 {
 			s.changeMode(mode)
 		}
 
+		if speed > 3 {
+			return errors.New("air speed invalid (must be 1-3).")
+		}
 		if speed > 0 {
 			s.changeSpeed(speed)
 		}
 	}
+
+	return nil
 }
 
 func (s *AirManagerService) Off() {
